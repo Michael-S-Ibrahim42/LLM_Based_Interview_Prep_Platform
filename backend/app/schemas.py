@@ -1,30 +1,33 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from typing import List, Optional
 from datetime import datetime
 
-class QuestionCreate(BaseModel):
-    q_type: str
-    question: str
-    difficulty: Optional[int] = None
-    flagged: Optional[bool] = False
+VALID_RATINGS = {"easy", "medium", "hard"}
 
-class QuestionOut(BaseModel):
-    id: int
-    q_type: str
+class Question(BaseModel):
+    type: str
     question: str
-    difficulty: Optional[int]
-    flagged: bool
-    model_config = {"from_attributes": True}
+    rating: Optional[str] = None      # "easy" | "medium" | "hard" | None
+    flagged: bool = False
 
-class QASetCreate(BaseModel):
-    name: Optional[str]
+    @field_validator("rating")
+    def _validate_rating(cls, v):
+        if v is None:
+            return v
+        lv = v.lower().strip()
+        if lv not in VALID_RATINGS:
+            raise ValueError("rating must be one of: easy, medium, hard")
+        return lv
+
+class QASetSaveIn(BaseModel):
     job_title: str
-    questions: List[QuestionCreate] = []
+    name: Optional[str] = None
+    questions: List[Question]
 
 class QASetOut(BaseModel):
     id: int
     name: Optional[str]
     job_title: str
     created_at: datetime
-    items: List[QuestionOut]
+    questions: List[Question]
     model_config = {"from_attributes": True}
