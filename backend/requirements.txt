@@ -1,0 +1,21 @@
+# Web framework
+fastapi==0.120.4
+uvicorn[standard]==0.38.0
+
+# DB stack
+SQLAlchemy==2.0.44
+psycopg[binary]==3.2.1
+alembic==1.13.2
+
+# Validation / settings (Pydantic v2)
+pydantic==2.12.3
+
+# HTTP (requests only; let google-genai resolve httpx)
+requests==2.32.3
+
+# Env & utils
+python-dotenv==1.0.1
+tenacity==9.0.0
+
+# Google Gen AI SDK (Gemini)
+google-genai==1.47.0
